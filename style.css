@@ -1,0 +1,89 @@
+/* ===== DEĞİŞKENLER =====
+   Renkleri tek yerde tanımlıyoruz. Rengi değiştirmek istersen
+   sadece buradan değiştirmen yeter. */
+:root {
+  --ana: #2a7f62;   /* ana yeşil renk (menü, buton) */
+  --acik: #eef7f3;  /* açık yeşil (kart ve alt bilgi arka planı) */
+  --yazi: #1f2933;  /* koyu gri yazı rengi */
+}
+
+/* ===== GENEL AYARLAR ===== */
+
+/* Tüm öğelerde padding ve kenarlık genişliğe dahil sayılır,
+   böylece kutular taşmaz */
+* { box-sizing: border-box; }
+
+/* Sayfanın geneli: yazı tipi, renk ve satır aralığı */
+body {
+  margin: 0;                                  /* kenar boşluğunu sıfırlar */
+  font-family: system-ui, Arial, sans-serif;  /* yazı tipi */
+  color: var(--yazi);                         /* yazı rengi */
+  line-height: 1.6;                           /* satır aralığı, okumayı rahatlatır */
+}
+
+/* ===== HAFTA 4: FLEXBOX ile ÜST MENÜ ===== */
+
+/* header içindekileri (başlık ve menü) yan yana dizer */
+header {
+  display: flex;                    /* flexbox'ı açar */
+  justify-content: space-between;   /* başlık sola, menü sağa gider */
+  align-items: center;              /* ikisini dikeyde ortalar */
+  padding: 16px 24px;               /* iç boşluk */
+  background: var(--ana);           /* yeşil arka plan */
+  color: white;                     /* beyaz yazı */
+}
+
+/* Başlığın varsayılan dış boşluğunu kaldırıp küçültür */
+header h1 { margin: 0; font-size: 1.4rem; }
+
+/* Menü bağlantılarını yan yana dizer, aralarına boşluk koyar */
+nav { display: flex; gap: 16px; }
+
+/* Bağlantıları beyaz yapar ve altındaki çizgiyi kaldırır */
+nav a { color: white; text-decoration: none; }
+
+/* ===== ANA İÇERİK ===== */
+
+/* İçeriği en fazla 900px genişliğinde tutup sayfanın ortasına alır */
+main { max-width: 900px; margin: 0 auto; padding: 24px; }
+
+/* ===== HAFTA 4: GRID ile PROJE KARTLARI ===== */
+
+/* Kartları 3 eşit sütuna böler */
+.kartlar {
+  display: grid;                            /* grid'i açar */
+  grid-template-columns: repeat(3, 1fr);    /* 3 sütun, her biri eşit genişlikte */
+  gap: 16px;                                /* kartlar arası boşluk */
+}
+
+/* Her kartın görünümü */
+article {
+  background: var(--acik);   /* açık yeşil arka plan */
+  padding: 16px;             /* iç boşluk */
+  border-radius: 8px;        /* köşeleri yuvarlar */
+}
+
+/* ===== FORM ===== */
+
+/* Form elemanlarını alt alta dizer, aralarına boşluk koyar */
+form { display: grid; gap: 8px; max-width: 400px; }
+
+/* Gönder butonunun görünümü */
+button {
+  background: var(--ana);
+  color: white;
+  border: 0;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* ===== ALT BİLGİ ===== */
+footer { text-align: center; padding: 16px; background: var(--acik); }
+
+/* ===== HAFTA 5: MOBİL UYUM ===== */
+
+/* Ekran 600px'ten dar olduğunda (telefon) bu kurallar devreye girer */
+@media (max-width: 600px) {
+  header { flex-direction: column; gap: 8px; }   /* başlık ve menü alt alta */
+  .kartlar { grid-template-columns: 1fr; }       /* kartlar tek sütun, alt alta */
+}
