@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kayıt Formu</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; max-width: 400px; margin: 40px auto; padding: 0 16px; }
+    form { display: grid; gap: 8px; }
+    .hata { color: #b00020; font-size: 0.9rem; min-height: 1.2em; }
+    .basari { color: #2a7f62; font-weight: bold; }
+    input.gecersiz { border: 2px solid #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Kayıt Formu</h1>
+  <form id="kayit" novalidate>
+    <label for="ad">Ad</label>
+    <input id="ad" type="text">
+    <div class="hata" id="ad-hata"></div>
+
+    <label for="eposta">E-posta</label>
+    <input id="eposta" type="email">
+    <div class="hata" id="eposta-hata"></div>
+
+    <label for="parola">Parola</label>
+    <input id="parola" type="password">
+    <div class="hata" id="parola-hata"></div>
+
+    <button type="submit">Kaydol</button>
+  </form>
+  <p id="sonuc" class="basari"></p>
+  <script src="form.js"></script>
+</body>
+</html>
