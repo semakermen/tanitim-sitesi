@@ -1,0 +1,191 @@
+/* ===== YAZI TİPLERİ =====
+   İnternet varsa Google'dan yüklenir, yoksa sistem yazı tipi kullanılır */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap');
+
+/* ===== RENKLER (tek yerden değiştirilir) ===== */
+:root {
+  --ana: #0f766e;        /* ana turkuaz-yeşil */
+  --ana-koyu: #115e59;   /* üzerine gelince koyulaşan ton */
+  --vurgu: #f59e0b;      /* küçük vurgular için sarı */
+  --zemin: #f8fafc;      /* sayfa arka planı */
+  --kart: #ffffff;       /* kart arka planı */
+  --yazi: #0f172a;       /* koyu yazı */
+  --soluk: #475569;      /* ikincil yazı */
+  --cizgi: #e2e8f0;      /* ince çizgiler */
+}
+
+/* ===== GENEL AYARLAR ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, Arial, sans-serif;
+  color: var(--yazi);
+  background: var(--zemin);
+  line-height: 1.7;
+}
+
+h1, h2, h3 { font-family: 'Poppins', 'Inter', sans-serif; line-height: 1.25; }
+
+/* Klavyeyle gezenler için net odak çerçevesi (erişilebilirlik) */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--vurgu);
+  outline-offset: 2px;
+}
+
+/* ===== ÜST MENÜ (Flexbox) ===== */
+header {
+  position: sticky;            /* kaydırınca yukarıda sabit kalır */
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--ana), var(--ana-koyu));
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.15);
+}
+
+.marka {
+  color: white;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+nav { display: flex; gap: 8px; }
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;        /* hap şeklinde bağlantı */
+  font-weight: 500;
+  transition: background 0.2s;
+}
+nav a:hover { background: rgba(255, 255, 255, 0.18); }
+nav a.aktif { background: white; color: var(--ana-koyu); }  /* açık sayfa beyaz hap */
+
+/* ===== ANA İÇERİK ===== */
+main { max-width: 960px; margin: 0 auto; padding: 40px 24px 56px; }
+main h2 { font-size: 1.8rem; margin: 0 0 24px; }
+
+/* ===== ANA SAYFA: KARŞILAMA ALANI ===== */
+.hero {
+  background: linear-gradient(135deg, #ccfbf1, #fef3c7);
+  border-radius: 20px;
+  padding: 56px 40px;
+  margin-bottom: 40px;
+}
+.hero h2 { font-size: 2.4rem; margin-bottom: 12px; }
+.hero p { max-width: 560px; color: var(--soluk); font-size: 1.1rem; margin: 0 0 24px; }
+
+/* Düğme görünümlü bağlantılar */
+.butonlar { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 10px;
+  background: var(--ana);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid var(--ana);
+  transition: background 0.2s;
+}
+.btn:hover { background: var(--ana-koyu); }
+.btn-ikincil { background: transparent; color: var(--ana-koyu); }
+.btn-ikincil:hover { background: white; }
+
+/* Beceri etiketleri */
+.etiketler { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.etiketler li {
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+/* ===== PROJE KARTLARI (Grid) ===== */
+.kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));  /* sığdığı kadar sütun */
+  gap: 20px;
+}
+article {
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-top: 4px solid var(--ana);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+article:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12); }
+article h3 { margin: 0 0 8px; font-size: 1.15rem; }
+article p { margin: 0 0 16px; color: var(--soluk); }
+.etiket {
+  display: inline-block;
+  background: #ccfbf1;
+  color: var(--ana-koyu);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+/* ===== İLETİŞİM FORMU ===== */
+form {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: 14px;
+  padding: 28px;
+}
+label { font-weight: 600; }
+input, textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+input:focus, textarea:focus { border-color: var(--ana); }
+button {
+  font: inherit;
+  font-weight: 600;
+  background: var(--ana);
+  color: white;
+  border: 0;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover { background: var(--ana-koyu); }
+.not { color: var(--soluk); font-size: 0.9rem; margin: 12px 0 0; }
+.basari { color: var(--ana-koyu); font-weight: 600; min-height: 1.5em; }
+
+/* ===== İLETİŞİM SAYFASI: dar ve ortalanmış içerik ===== */
+main.dar { max-width: 560px; }       /* başlık ve form aynı dar sütunda, sayfanın ortasında */
+main.dar h2 { text-align: center; }  /* başlık formun üstünde ortalanır */
+main.dar .not { text-align: center; }
+
+/* ===== ALT BİLGİ ===== */
+footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 24px; }
+footer p { margin: 0; }
+
+/* ===== MOBİL UYUM ===== */
+@media (max-width: 600px) {
+  header { flex-direction: column; gap: 10px; padding: 14px 16px; position: static; }
+  nav { flex-wrap: wrap; justify-content: center; }
+  main { padding: 24px 16px 40px; }
+  .hero { padding: 32px 22px; }
+  .hero h2 { font-size: 1.8rem; }
+  form { padding: 20px; }
+}
